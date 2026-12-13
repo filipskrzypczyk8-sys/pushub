@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="Minimalistyczny licznik pompek i statystyki treningowe.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>PUSHUP</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">P</span><span>PUSHUP</span></div>
+      <div class="today-label" id="todayLabel">DZISIAJ</div>
+    </header>
+
+    <section class="hero panel">
+      <div class="eyebrow"><span class="live-dot"></span> TWÓJ DZISIEJSZY WYNIK</div>
+      <div class="total-row">
+        <div><span class="big-number" id="todayTotal">0</span><span class="unit">pompek</span></div>
+        <div class="goal-badge"><span id="goalPercent">0%</span><small>CEL</small></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-caption"><span>Postęp dzisiejszego celu</span><span id="goalCaption">0 / 100</span></div>
+    </section>
+
+    <section class="panel entry-panel">
+      <div class="section-heading">
+        <div><div class="eyebrow">DODAJ WYNIK</div><h1>Ile zrobiłeś?</h1></div>
+        <span class="plus-icon">＋</span>
+      </div>
+      <form id="entryForm">
+        <label class="sr-only" for="pushupInput">Liczba wykonanych pompek</label>
+        <div class="input-row">
+          <input id="pushupInput" type="number" inputmode="numeric" min="1" max="10000" placeholder="0" autocomplete="off">
+          <span class="input-suffix">POMPEK</span>
+        </div>
+        <button class="primary-btn" type="submit">Zapisz wynik <span>↗</span></button>
+        <p class="form-message" id="formMessage" aria-live="polite">Wpisz liczbę pompek zrobionych od ostatniego zapisu.</p>
+      </form>
+      <div class="quick-values">
+        <button type="button" data-value="10">+10</button>
+        <button type="button" data-value="20">+20</button>
+        <button type="button" data-value="30">+30</button>
+        <button type="button" data-value="50">+50</button>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">ŁĄCZNIE</span><strong id="allTime">0</strong><small>wszystkie pompki</small></article>
+      <article class="stat-card"><span class="stat-icon">◎</span><span class="stat-label">ŚREDNIA / DZIEŃ</span><strong id="average">0</strong><small>aktywne dni</small></article>
+      <article class="stat-card"><span class="stat-icon">♛</span><span class="stat-label">REKORD</span><strong id="record">0</strong><small>najlepszy dzień</small></article>
+      <article class="stat-card"><span class="stat-icon">⌁</span><span class="stat-label">SERIA</span><strong id="streak">0</strong><small>dni z rzędu</small></article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading history-heading">
+        <div><div class="eyebrow">TWOJA AKTYWNOŚĆ</div><h2>Ostatnie 7 dni</h2></div>
+        <span class="muted-tag">HISTORIA</span>
+      </div>
+      <div class="chart" id="weekChart" aria-label="Wykres pompek z ostatnich siedmiu dni"></div>
+      <div class="history-list" id="historyList"></div>
+      <button class="text-btn" id="showAllBtn" type="button">Pokaż pełną historię <span>→</span></button>
+    </section>
+
+    <footer><span>PUSHUP <i>•</i> TWOJA PRACA. TWÓJ WYNIK.</span><button id="settingsBtn" type="button">USTAWIENIA</button></footer>
+  </main>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-card" id="settingsForm">
+      <div class="modal-head"><div><div class="eyebrow">PERSONALIZACJA</div><h2>Ustawienia</h2></div><button class="close-btn" value="cancel" aria-label="Zamknij">×</button></div>
+      <label class="field-label" for="goalInput">Dzienny cel pompek</label>
+      <div class="goal-input-wrap"><input id="goalInput" type="number" min="1" max="10000" value="100"><span>pompek</span></div>
+      <div class="modal-actions"><button class="secondary-btn" id="exportBtn" type="button">Eksportuj dane</button><button class="primary-btn" value="save">Zapisz cel</button></div>
+      <p class="privacy-note">Twoje wyniki są zapisywane lokalnie na tym urządzeniu.</p>
+    </form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
