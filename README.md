@@ -22,4 +22,4 @@ Minimalistyczna aplikacja PWA do liczenia pompek. Wyniki są przechowywane lokal
 - Eksport danych do JSON.
 - Działanie offline po pierwszym załadowaniu.
 
-Dane są lokalne dla danej przeglądarki/instalacji. Wyczyść dane witryny = możesz utracić historię, więc korzystaj z eksportu.
+Dane są lokalne dla danej przeglądarki/instalacji. Wyczyść dane witryny = możesz utracić historię, więc korzystaj z eksportu.,
